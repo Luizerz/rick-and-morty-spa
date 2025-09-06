@@ -1,0 +1,29 @@
+import type { Character } from '../domain/character'
+import type { CharacterStatus } from '../domain/character-status'
+
+const BASE_URL = 'https://rickandmortyapi.com/api'
+
+interface CharacterResponse {
+  info: {
+    count: number
+    pages: number
+    next: string | null
+    prev: string | null
+  }
+  results: Character[]
+}
+
+export async function fetchCharacters(
+  page = 1,
+  search: string = '',
+  status: CharacterStatus | null = null,
+): Promise<CharacterResponse> {
+  const url = new URL(`${BASE_URL}/character`)
+  url.searchParams.set('page', page.toString())
+  if (search) url.searchParams.set('name', search)
+  if (status) url.searchParams.set('status', status)
+
+  const res = await fetch(url)
+  if (!res.ok) throw new Error('Erro ao buscar personagens')
+  return res.json() as Promise<CharacterResponse>
+}
