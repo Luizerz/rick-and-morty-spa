@@ -1,30 +1,36 @@
+// src/episodes/store/episode.store.ts
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
 import type { Episode } from '../domain/episode'
 import { fetchEpisodes } from '../infrastructure/episode.service'
 
-export const useEpisodeStore = defineStore('episodes', () => {
-  const episodes = ref<Episode[]>([])
-  const page = ref(1)
-  const totalPages = ref(0)
-  const search = ref('')
+export const useEpisodeStore = defineStore('episodes', {
+  state: () => ({
+    episodes: [] as Episode[],
+    loading: false,
+    error: null as string | null,
+    page: 1,
+    totalPages: 1,
+    search: '',
+    currentEpisode: null as Episode | null,
+  }),
 
-  async function loadEpisodes() {
-    const data = await fetchEpisodes(page.value, search.value)
-    episodes.value = data.results
-    totalPages.value = data.info.pages
-  }
-
-  function setSearch(query: string) {
-    search.value = query
-    page.value = 1
-    loadEpisodes()
-  }
-
-  function setPage(newPage: number) {
-    page.value = newPage
-    loadEpisodes()
-  }
-
-  return { episodes, page, totalPages, search, loadEpisodes, setSearch, setPage }
+  actions: {
+    async loadEpisodes() {
+      this.loading = true
+      this.error = null
+      try {
+        const data = await fetchEpisodes(this.page, this.search)
+        this.episodes = data.results
+        this.totalPages = data.info.pages
+      } catch (e) {
+        this.error = (e as Error).message
+      } finally {
+        this.loading = false
+      }
+    },
+    setPage(page: number) {
+      this.page = page
+      this.loadEpisodes()
+    },
+  },
 })

@@ -8,12 +8,13 @@
 <script setup lang="ts">
 import type { Episode } from '../../domain/episode'
 defineProps<{ episode: Episode }>()
-
 </script>
 
 <style scoped>
 .episode-card {
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .episode-card:hover {

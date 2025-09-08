@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import CustomHeader from './components/CustomHeader.vue';
-
-
+import CustomHeader from './components/CustomHeader.vue'
 </script>
 
 <template>

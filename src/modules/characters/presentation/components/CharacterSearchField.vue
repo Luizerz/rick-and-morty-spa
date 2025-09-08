@@ -1,11 +1,36 @@
 <template>
   <v-container class="search-container">
-    <v-text-field v-model="searchInput" label="Buscar personagem" prepend-inner-icon="mdi-magnify" clearable
-      variant="outlined" hide-details single-line @input="onSearch" @click:clear="onClearClicked"></v-text-field>
-    <v-select :items="statusOptions" label="Status" variant="outlined" hide-details="auto" v-model="selectedStatus"
-      item-title="text" item-value="value" @update:model-value="onStatusChange" />
-    <v-select :items="genderOptions" label="Gender" variant="outlined" hide-details="auto" v-model="selectedGender"
-      item-title="text" item-value="value" @update:model-value="onGenderChange" />
+    <v-text-field
+      v-model="searchInput"
+      label="Buscar personagem"
+      prepend-inner-icon="mdi-magnify"
+      clearable
+      variant="outlined"
+      hide-details
+      single-line
+      @input="onSearch"
+      @click:clear="onClearClicked"
+    ></v-text-field>
+    <v-select
+      :items="statusOptions"
+      label="Status"
+      variant="outlined"
+      hide-details="auto"
+      v-model="selectedStatus"
+      item-title="text"
+      item-value="value"
+      @update:model-value="onStatusChange"
+    />
+    <v-select
+      :items="genderOptions"
+      label="Gender"
+      variant="outlined"
+      hide-details="auto"
+      v-model="selectedGender"
+      item-title="text"
+      item-value="value"
+      @update:model-value="onGenderChange"
+    />
   </v-container>
 </template>
 
@@ -18,7 +43,6 @@ import { CharacterGender } from '../../domain/character-gender'
 const searchInput = ref('')
 const selectedStatus = ref<CharacterStatus | null>(null)
 const selectedGender = ref<CharacterGender | null>(null)
-
 
 const store = useCharacterStore()
 
@@ -37,7 +61,6 @@ const genderOptions = [
   { text: 'Desconhecido', value: CharacterGender.Unknown },
 ]
 
-
 function onClearClicked() {
   searchInput.value = ''
   store.setSearch(searchInput.value)
@@ -49,7 +72,6 @@ function onSearch() {
     store.setSearch(searchInput.value)
   }, 500)
 }
-
 
 function onStatusChange() {
   clearTimeout(timeout)
@@ -73,6 +95,6 @@ function onGenderChange() {
   border-radius: 15px;
   box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.25);
   display: flex;
-  gap: 16px
+  gap: 16px;
 }
 </style>

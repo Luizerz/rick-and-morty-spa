@@ -13,17 +13,26 @@
       <v-btn variant="flat" :class="getRoute() === '/' ? 'selected-tab' : ''" @click="goTo('/')">
         <span class="teste">Personagens</span>
       </v-btn>
-      <v-btn variant="flat" :class="getRoute() === '/episodes' ? 'selected-tab' : ''" @click="goTo('/episodes')">
+      <v-btn
+        variant="flat"
+        :class="getRoute() === '/episodes' ? 'selected-tab' : ''"
+        @click="goTo('/episodes')"
+      >
         <span class="teste">Episodios</span>
       </v-btn>
-
+      <v-btn
+        variant="flat"
+        :class="getRoute() === '/favoritos' ? 'selected-tab' : ''"
+        @click="goTo('/favorites')"
+      >
+        <span class="teste">Favoritos</span>
+      </v-btn>
     </div>
-
   </header>
 </template>
 
 <script lang="ts" setup>
-import router from '../router';
+import router from '../router'
 
 function goTo(path: string) {
   router.push(path)

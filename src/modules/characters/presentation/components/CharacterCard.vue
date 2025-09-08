@@ -1,18 +1,20 @@
 <template>
   <v-card width="95%" class="character-card rounded-lg" @click="goToDetail">
-    <div class="rounded-full" :class="getStatusColor(character.status)">
-    </div>
+    <div class="rounded-full" :class="getStatusColor(character.status)"></div>
     <v-img :src="character.image" max-height="450px" cover class="character-image" />
     <v-card-title class="font-weight-bold card-title">{{ character.name }}</v-card-title>
-    <v-card-subtitle><span class="text-start font-weight-medium">Especie:</span> {{ character.species }}
+    <v-card-subtitle
+      ><span class="text-start font-weight-medium">Especie:</span> {{ character.species }}
     </v-card-subtitle>
-    <v-card-subtitle class="mb-4"><span class="text-start font-weight-medium">Status:</span> {{ character.status
-      }}</v-card-subtitle>
+    <v-card-subtitle class="mb-4"
+      ><span class="text-start font-weight-medium">Status:</span>
+      {{ character.status }}</v-card-subtitle
+    >
   </v-card>
 </template>
 
 <script setup lang="ts">
-import type { Character } from '../../domain/character';
+import type { Character } from '../../domain/character'
 import { useRouter } from 'vue-router'
 
 const props = defineProps<{ character: Character }>()
@@ -25,14 +27,13 @@ function goToDetail() {
 const getStatusColor = (status: string) => {
   switch (status) {
     case 'Alive':
-      return 'alive-circle';
+      return 'alive-circle'
     case 'Dead':
-      return 'dead-circle';
+      return 'dead-circle'
     default:
-      return 'unknown-circle';
+      return 'unknown-circle'
   }
 }
-
 </script>
 
 <style scoped>
@@ -61,7 +62,9 @@ const getStatusColor = (status: string) => {
 
 .character-card {
   cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .character-card:hover {

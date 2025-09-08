@@ -15,6 +15,7 @@ export const useCharacterStore = defineStore('characters', {
     status: null as CharacterStatus | null,
     gender: null as CharacterGender | null,
     currentCharacter: null as Character | null,
+    favorites: JSON.parse(localStorage.getItem('favorites') || '[]') as Character[],
   }),
   actions: {
     async loadCharacters() {
@@ -53,6 +54,18 @@ export const useCharacterStore = defineStore('characters', {
       this.gender = gender
       this.page = 1
       this.loadCharacters()
+    },
+    toggleFavorite(character: Character) {
+      const exists = this.favorites.find((c) => c.id === character.id)
+      if (exists) {
+        this.favorites = this.favorites.filter((c) => c.id !== character.id)
+      } else {
+        this.favorites.push(character)
+      }
+      localStorage.setItem('favorites', JSON.stringify(this.favorites))
+    },
+    isFavorite(id: number) {
+      return this.favorites.some((c) => c.id === id)
     },
   },
 })

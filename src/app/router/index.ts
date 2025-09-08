@@ -18,6 +18,11 @@ const router = createRouter({
       name: 'Detalhes',
       component: () => import('@/modules/characters/presentation/pages/CharacterDetail.vue'),
     },
+    {
+      path: '/favorites',
+      name: 'Favoritos',
+      component: () => import('@/modules/characters/presentation/pages/CharacterFavorites.vue'),
+    },
   ],
 })
 
