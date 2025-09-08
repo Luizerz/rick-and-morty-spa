@@ -5,10 +5,19 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      name: 'Home',
+      name: 'Personagens',
       component: () => import('@/modules/characters/presentation/pages/CharacterList.vue'),
+    },
+    {
+      path: '/episodes',
+      name: 'Episodes',
+      component: () => import('@/modules/episodes/presentation/pages/EpisodeList.vue'),
     },
   ],
 })
 
+const DEFAULT_TITLE: string = 'Rick & Morty'
+router.beforeEach((to) => {
+  document.title = DEFAULT_TITLE + ' - ' + to.name?.toString() || DEFAULT_TITLE
+})
 export default router

@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import type { Character } from '../domain/character'
-import { fetchCharacters } from '../infrastructure/characterAPI'
+import { fetchCharacters } from '../infrastructure/character.service'
 import { CharacterStatus } from '../domain/character-status'
 
 export const useCharacterStore = defineStore('characters', {
