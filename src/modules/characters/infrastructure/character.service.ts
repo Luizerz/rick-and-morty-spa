@@ -1,7 +1,7 @@
 import type { Character } from '../domain/character'
 import type { CharacterStatus } from '../domain/character-status'
 
-const BASE_URL = 'https://rickandmortyapi.com/api'
+const BASE_URL = 'https://rickandmortyapi.com/api/character'
 
 interface CharacterResponse {
   info: {
@@ -18,7 +18,7 @@ export async function fetchCharacters(
   search: string = '',
   status: CharacterStatus | null = null,
 ): Promise<CharacterResponse> {
-  const url = new URL(`${BASE_URL}/character`)
+  const url = new URL(`${BASE_URL}`)
   url.searchParams.set('page', page.toString())
   if (search) url.searchParams.set('name', search)
   if (status) url.searchParams.set('status', status)
@@ -26,4 +26,10 @@ export async function fetchCharacters(
   const res = await fetch(url)
   if (!res.ok) throw new Error('Erro ao buscar personagens')
   return res.json() as Promise<CharacterResponse>
+}
+
+export async function fetchCharacterById(id: string | number): Promise<Character> {
+  const res = await fetch(`${BASE_URL}/${id}`)
+  if (!res.ok) throw new Error('Erro ao buscar personagem')
+  return res.json()
 }

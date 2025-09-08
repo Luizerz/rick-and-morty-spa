@@ -1,5 +1,5 @@
 <template>
-  <v-card width="95%" class="character-card rounded-lg">
+  <v-card width="95%" class="character-card rounded-lg" @click="goToDetail">
     <div class="rounded-full" :class="getStatusColor(character.status)">
     </div>
     <v-img :src="character.image" max-height="450px" cover class="character-image" />
@@ -7,14 +7,20 @@
     <v-card-subtitle><span class="text-start font-weight-medium">Especie:</span> {{ character.species }}
     </v-card-subtitle>
     <v-card-subtitle class="mb-4"><span class="text-start font-weight-medium">Status:</span> {{ character.status
-    }}</v-card-subtitle>
+      }}</v-card-subtitle>
   </v-card>
 </template>
 
 <script setup lang="ts">
 import type { Character } from '../../domain/character';
+import { useRouter } from 'vue-router'
 
-defineProps<{ character: Character }>()
+const props = defineProps<{ character: Character }>()
+const router = useRouter()
+
+function goToDetail() {
+  router.push(`/characters/${props.character.id}`)
+}
 
 const getStatusColor = (status: string) => {
   switch (status) {

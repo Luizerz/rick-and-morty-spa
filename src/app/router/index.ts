@@ -13,6 +13,11 @@ const router = createRouter({
       name: 'Episodes',
       component: () => import('@/modules/episodes/presentation/pages/EpisodeList.vue'),
     },
+    {
+      path: '/characters/:id',
+      name: 'Detalhes',
+      component: () => import('@/modules/characters/presentation/pages/CharacterDetail.vue'),
+    },
   ],
 })
 
