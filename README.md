@@ -1,45 +1,62 @@
-# rick-and-morty-spa
+# Rick and Morty SPA
 
-This template should help get you started developing with Vue 3 in Vite.
+Uma **Single Page Application (SPA)** desenvolvida em **Vue 3 (Composition API)** com **TypeScript**, **Vuetify** e **Pinia**, consumindo a [Rick and Morty API](https://rickandmortyapi.com/api).
+O objetivo é demonstrar boas práticas de organização de código inspiradas em **DDD (Domain-Driven Design)** e modularização por features.
 
-## Recommended IDE Setup
+---
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-pnpm install
+## Estrutura de pastas
+```
+├───app
+│   ├───components
+│   ├───router
+│   └───stores
+├───modules
+│   ├───characters
+│   │   ├───domain
+│   │   ├───infrastructure
+│   │   ├───presentation
+│   │   │   ├───components
+│   │   │   └───pages
+│   │   │       └───assets
+│   │   └───store
+│   └───episodes
+│       ├───domain
+│       ├───infrastructure
+│       ├───presentation
+│       │   ├───components
+│       │   └───pages
+│       └───store
+└───shared
 ```
 
-### Compile and Hot-Reload for Development
+## ✨ Funcionalidades
 
-```sh
-pnpm dev
+- Listagem de personagens com:
+  - Paginação
+  - Busca por nome
+  - Filtro por status e gênero
+- Detalhes de cada personagem em rota dinâmica
+- Favoritos persistidos em **localStorage**
+- Listagem de episódios com:
+  - Paginação
+  - Busca por nome
+- Tratamento de erros e feedback visual (loading / error states)
+- Header com navegação entre páginas
+
+---
+
+## 🚀 Como rodar o projeto em desenvolvimento
+Clone o repositorio: 
 ```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-pnpm build
+git clone https://github.com/Luizerz/rick-and-morty-spa.git
+cd rick-morty-vue
 ```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-pnpm test:unit
+****
 ```
-
-### Lint with [ESLint](https://eslint.org/)
-
+npm run dev
+```
+ou
 ```sh
-pnpm lint
+pnpm run dev
 ```
