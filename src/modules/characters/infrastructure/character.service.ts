@@ -4,7 +4,7 @@ import type { CharacterStatus } from '../domain/character-status'
 
 const BASE_URL = 'https://rickandmortyapi.com/api/character'
 
-interface CharacterResponse {
+export interface CharacterResponse {
   info: {
     count: number
     pages: number
