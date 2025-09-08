@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import type { Character } from '../domain/character'
 import { fetchCharacterById, fetchCharacters } from '../infrastructure/character.service'
 import { CharacterStatus } from '../domain/character-status'
+import type { CharacterGender } from '../domain/character-gender'
 
 export const useCharacterStore = defineStore('characters', {
   state: () => ({
@@ -12,6 +13,7 @@ export const useCharacterStore = defineStore('characters', {
     totalPages: 1,
     search: '',
     status: null as CharacterStatus | null,
+    gender: null as CharacterGender | null,
     currentCharacter: null as Character | null,
   }),
   actions: {
@@ -19,7 +21,7 @@ export const useCharacterStore = defineStore('characters', {
       this.loading = true
       this.error = null
       try {
-        const data = await fetchCharacters(this.page, this.search, this.status)
+        const data = await fetchCharacters(this.page, this.search, this.status, this.gender)
         this.characters = data.results
         this.totalPages = data.info.pages
       } catch (e) {
@@ -44,6 +46,11 @@ export const useCharacterStore = defineStore('characters', {
     },
     setStatus(status: CharacterStatus | null) {
       this.status = status
+      this.page = 1
+      this.loadCharacters()
+    },
+    setGender(gender: CharacterGender | null) {
+      this.gender = gender
       this.page = 1
       this.loadCharacters()
     },
